@@ -279,3 +279,13 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+fixtures = [
+    {"dt": "Role", "filters": [["name", "in", ["Site Engineer", "Operations Manager", "General Manager"]]]},
+    {"dt": "Workflow State", "filters": [["name", "in", ["Cancelled", "Draft"]]]},
+    {"dt": "Workflow Action Master", "filters": [["name", "in", ["Cancelled", "Draft"]]]},
+    {"dt": "Workflow", "filters": [["document_type", "in", ["Material Request", "Purchase Order"]]]},
+    {
+        "dt": "Custom DocPerm",
+        "filters": [["role", "in", ["Site Engineer", "Operations Manager", "General Manager", "Accounts User"]]],
+    },
+]
