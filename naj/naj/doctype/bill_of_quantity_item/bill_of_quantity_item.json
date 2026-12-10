@@ -38,7 +38,6 @@
   {
    "fieldname": "sow_row_name",
    "fieldtype": "Data",
-   "hidden": 1,
    "label": "SOW Row Name"
   },
   {
@@ -156,7 +155,7 @@
  "istable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-10 17:44:04.202515",
+ "modified": "2026-12-10 18:02:38.419538",
  "modified_by": "Administrator",
  "module": "NAJ",
  "name": "Bill of Quantity Item",

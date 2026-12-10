@@ -35,6 +35,12 @@ frappe.ui.form.on("Bill of Quantity", {
 				disabled: 0,
 			},
 		}));
+
+		frm.set_query("scope_of_work_template", () => ({
+			filters: {
+				is_active: 1,
+			},
+		}));
 	},
 
 	refresh(frm) {
@@ -67,6 +73,32 @@ frappe.ui.form.on("Bill of Quantity", {
 			if (r) {
 				frm.set_value("party_name", r[target_field] || frm.doc.party);
 			}
+		});
+	},
+
+	scope_of_work_template(frm) {
+		if (!frm.doc.scope_of_work_template || frm.doc.docstatus !== 0) return;
+
+		frappe.call({
+			method: "frappe.client.get",
+			args: {
+				doctype: "Scope of Work Template",
+				name: frm.doc.scope_of_work_template,
+			},
+			callback(r) {
+				if (!r.message) return;
+				const template = r.message;
+				frm.clear_table("scope_of_work");
+				(template.scope_of_work || []).forEach((row) => {
+					const child = frm.add_child("scope_of_work");
+					child.item_code = row.item_code;
+					child.item_name = row.item_name;
+					child.description = row.description;
+					child.uom = row.uom;
+					child.qty = row.qty || 1;
+				});
+				frm.refresh_field("scope_of_work");
+			},
 		});
 	},
 });

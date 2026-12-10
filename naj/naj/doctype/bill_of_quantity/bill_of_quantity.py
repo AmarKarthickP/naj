@@ -12,6 +12,7 @@ class BillofQuantity(Document):
 	def validate(self):
 		self.validate_party()
 		self.set_party_name()
+		self.apply_scope_of_work_template()
 		self.sync_from_scope_estimations()
 
 	def on_submit(self):
@@ -38,6 +39,22 @@ class BillofQuantity(Document):
 			self.party_name = frappe.db.get_value("Customer", self.party, "customer_name") or self.party
 		elif self.party_type == "Lead":
 			self.party_name = frappe.db.get_value("Lead", self.party, "lead_name") or self.party
+
+	def apply_scope_of_work_template(self):
+		if not self.scope_of_work_template or self.scope_of_work:
+			return
+		template = frappe.get_doc("Scope of Work Template", self.scope_of_work_template)
+		for row in template.scope_of_work:
+			self.append(
+				"scope_of_work",
+				{
+					"item_code": row.item_code,
+					"item_name": row.item_name,
+					"description": row.description,
+					"uom": row.uom,
+					"qty": row.qty or 1,
+				},
+			)
 
 	def sync_from_scope_estimations(self):
 		"""Rebuild Bill of Quantity Item rows and BOQ totals from linked Scope Estimations."""
@@ -122,6 +139,7 @@ def make_quotation(source_name: str, target_doc=None):
 					"company": "company",
 					"valid_till": "valid_till",
 				},
+				"field_no_map": ["status"],
 				"validation": {"docstatus": ["=", 1]},
 			},
 			"Bill of Quantity Scope of Work": {
@@ -135,6 +153,9 @@ def make_quotation(source_name: str, target_doc=None):
 					"selling_rate": "rate",
 					"amount": "amount",
 				},
+			},
+			"Bill of Quantity Item": {
+				"doctype": "Quotation Scope Item",
 			},
 		},
 		target_doc,
