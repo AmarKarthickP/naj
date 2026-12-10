@@ -52,7 +52,10 @@ app_license = "mit"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-doctype_js = {"Opportunity": "public/js/opportunity.js"}
+doctype_js = {
+	"Opportunity": "public/js/opportunity.js",
+	"Sales Order": "public/js/sales_order.js",
+}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_kanban_js = {"doctype" : "public/js/doctype_kanban.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -161,8 +164,25 @@ doctype_js = {"Opportunity": "public/js/opportunity.js"}
 
 doc_events = {
 	"Sales Order": {
-		"on_submit": "naj.events.on_sales_order_submit",
-	}
+		"on_submit": "naj.doc_events.sales_order.on_submit",
+	},
+	"Material Request": {
+		"on_submit": "naj.doc_events.material_request.update_scope_item_requested_qty",
+		"on_cancel": "naj.doc_events.material_request.update_scope_item_requested_qty",
+	},
+	"Request for Quotation": {
+		"before_validate": "naj.doc_events.request_for_quotation.before_validate",
+	},
+	"Supplier Quotation": {
+		"before_validate": "naj.doc_events.supplier_quotation.before_validate",
+	},
+	"Purchase Order": {
+		"before_validate": "naj.doc_events.purchase_order.before_validate",
+	},
+	"Delivery Note": {
+		"on_submit": "naj.doc_events.delivery_note.update_scope_item_delivered_qty",
+		"on_cancel": "naj.doc_events.delivery_note.update_scope_item_delivered_qty",
+	},
 }
 
 # Scheduled Tasks
@@ -195,16 +215,24 @@ doc_events = {
 # ------------------------------
 #
 # Specify custom mixins to extend the standard doctype controller.
-# extend_doctype_class = {
-# 	"Task": "naj.custom.task.CustomTaskMixin"
-# }
+extend_doctype_class = {
+	"Delivery Note": "naj.doc_events.delivery_note.CustomDeliveryNoteMixin",
+}
 
 # Overriding Methods
 # ------------------------------
 #
-# override_whitelisted_methods = {
-# 	"frappe.desk.doctype.event.event.get_events": "naj.event.get_events"
-# }
+override_whitelisted_methods = {
+	"erpnext.selling.doctype.sales_order.sales_order.make_material_request": "naj.doc_events.sales_order.make_material_request",
+	"erpnext.selling.doctype.sales_order.sales_order.make_purchase_order": "naj.doc_events.sales_order.make_purchase_order",
+	"erpnext.selling.doctype.sales_order.sales_order.make_delivery_note": "naj.doc_events.sales_order.make_delivery_note",
+	"erpnext.stock.doctype.material_request.material_request.make_request_for_quotation": "naj.doc_events.material_request.make_request_for_quotation",
+	"erpnext.stock.doctype.material_request.material_request.make_supplier_quotation": "naj.doc_events.material_request.make_supplier_quotation",
+	"erpnext.stock.doctype.material_request.material_request.make_purchase_order": "naj.doc_events.material_request.make_purchase_order",
+	"erpnext.stock.doctype.material_request.material_request.make_purchase_order_based_on_supplier": "naj.doc_events.material_request.make_purchase_order_based_on_supplier",
+	"erpnext.buying.doctype.request_for_quotation.request_for_quotation.make_supplier_quotation_from_rfq": "naj.doc_events.request_for_quotation.make_supplier_quotation_from_rfq",
+	"erpnext.buying.doctype.supplier_quotation.supplier_quotation.make_purchase_order": "naj.doc_events.supplier_quotation.make_purchase_order",
+}
 #
 # each overriding function accepts a `data` argument;
 # generated from the base implementation of the doctype dashboard,
