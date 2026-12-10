@@ -874,14 +874,6 @@ function show_budget_dialog(frm, sow_row, sb_doc) {
 				},
 				{ fieldtype: "Section Break", label: __("Cost & Profitability") },
 				{
-					fieldname: "actual_cost",
-					fieldtype: "Currency",
-					label: __("Actual Cost of SOW"),
-					default: flt(state.sb.actual_cost, 2),
-					read_only: 1,
-				},
-				{ fieldtype: "Column Break" },
-				{
 					fieldname: "gross_profit_percent",
 					fieldtype: "Percent",
 					label: __("Gross Profit %"),
@@ -923,6 +915,13 @@ function show_budget_dialog(frm, sow_row, sb_doc) {
 					fieldtype: "Currency",
 					label: __("Amount"),
 					default: flt(state.sb.amount, 2),
+					read_only: 1,
+				},
+				{
+					fieldname: "actual_cost",
+					fieldtype: "Currency",
+					label: __("Actual Cost of SOW"),
+					default: flt(state.sb.actual_cost, 2),
 					read_only: 1,
 				},
 			],

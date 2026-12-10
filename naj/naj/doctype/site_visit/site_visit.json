@@ -163,14 +163,16 @@
    "fieldname": "project",
    "fieldtype": "Link",
    "label": "Project",
-   "options": "Project"
+   "options": "Project",
+   "read_only": 1
   },
   {
    "fieldname": "follow_up_from",
    "fieldtype": "Link",
    "in_standard_filter": 1,
    "label": "Follow-up From",
-   "options": "Site Visit"
+   "options": "Site Visit",
+   "read_only": 1
   },
   {
    "fieldname": "address_contacts_section",
@@ -432,8 +434,8 @@
    "link_fieldname": "follow_up_from"
   }
  ],
- "modified": "2026-12-10 12:22:21.226740",
- "modified_by": "amar@truesoft.ae",
+ "modified": "2026-12-10 20:32:42.744802",
+ "modified_by": "Administrator",
  "module": "NAJ",
  "name": "Site Visit",
  "naming_rule": "By \"Naming Series\" field",
