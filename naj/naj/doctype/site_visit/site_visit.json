@@ -1,0 +1,518 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-10 10:55:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "details_tab",
+  "naming_series",
+  "visit_type",
+  "priority",
+  "column_break_header",
+  "status",
+  "company",
+  "party_section",
+  "party_type",
+  "party",
+  "party_name",
+  "column_break_party",
+  "opportunity",
+  "project",
+  "follow_up_from",
+  "address_contacts_section",
+  "address_html",
+  "column_break_address_contact_html",
+  "contact_html",
+  "scheduling_section",
+  "scheduled_start",
+  "scheduled_end",
+  "column_break_scheduling",
+  "lead_engineer",
+  "lead_user",
+  "attendees_section",
+  "attendees",
+  "execution_tab",
+  "tracking_section",
+  "actual_start",
+  "duration_minutes",
+  "column_break_ffuc",
+  "actual_end",
+  "section_break_qnya",
+  "checkin_location",
+  "column_break_gps",
+  "checkout_location",
+  "findings_section",
+  "site_readiness",
+  "safety_hazards",
+  "observations",
+  "checklist_section",
+  "checklist_items",
+  "requirements_section",
+  "requirements",
+  "photos_section",
+  "site_photos",
+  "signoff_tab",
+  "signoff_section",
+  "signed_by",
+  "signee_designation",
+  "signee_phone",
+  "column_break_signoff",
+  "customer_signature",
+  "signed_on",
+  "outcome_section",
+  "visit_outcome",
+  "follow_up_date",
+  "column_break_outcome",
+  "action_items",
+  "cancellation_reason",
+  "connections_tab"
+ ],
+ "fields": [
+  {
+   "fieldname": "details_tab",
+   "fieldtype": "Tab Break",
+   "label": "Overview & Scheduling"
+  },
+  {
+   "default": "SV-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Naming Series",
+   "options": "SV-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "visit_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Visit Type",
+   "options": "Site Visit Type",
+   "reqd": 1
+  },
+  {
+   "default": "Medium",
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Priority",
+   "options": "Low\nMedium\nHigh\nUrgent"
+  },
+  {
+   "fieldname": "column_break_header",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Draft\nScheduled\nIn Progress\nCompleted\nCancelled",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "remember_last_selected_value": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "party_section",
+   "fieldtype": "Section Break",
+   "label": "Reference & Party Details"
+  },
+  {
+   "fieldname": "party_type",
+   "fieldtype": "Link",
+   "label": "Party Type",
+   "options": "DocType",
+   "reqd": 1
+  },
+  {
+   "fieldname": "party",
+   "fieldtype": "Dynamic Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Party",
+   "options": "party_type",
+   "reqd": 1
+  },
+  {
+   "fieldname": "party_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Party Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_party",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "opportunity",
+   "fieldtype": "Link",
+   "label": "Opportunity",
+   "options": "Opportunity"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project"
+  },
+  {
+   "fieldname": "follow_up_from",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Follow-up From",
+   "options": "Site Visit"
+  },
+  {
+   "fieldname": "address_contacts_section",
+   "fieldtype": "Section Break",
+   "label": "Address & Contacts"
+  },
+  {
+   "fieldname": "address_html",
+   "fieldtype": "HTML",
+   "label": "Address HTML",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_address_contact_html",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contact_html",
+   "fieldtype": "HTML",
+   "label": "Contact HTML",
+   "read_only": 1
+  },
+  {
+   "fieldname": "scheduling_section",
+   "fieldtype": "Section Break",
+   "label": "Scheduling & Assignment"
+  },
+  {
+   "fieldname": "scheduled_start",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Scheduled Start",
+   "mandatory_depends_on": "eval:doc.status=='Scheduled'"
+  },
+  {
+   "fieldname": "scheduled_end",
+   "fieldtype": "Datetime",
+   "label": "Scheduled End"
+  },
+  {
+   "fieldname": "column_break_scheduling",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "lead_engineer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Lead Engineer",
+   "mandatory_depends_on": "eval:doc.status=='Scheduled'",
+   "options": "Employee"
+  },
+  {
+   "fetch_from": "lead_engineer.user_id",
+   "fieldname": "lead_user",
+   "fieldtype": "Link",
+   "label": "Lead User",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "attendees_section",
+   "fieldtype": "Section Break",
+   "label": "Team & Attendees"
+  },
+  {
+   "fieldname": "attendees",
+   "fieldtype": "Table",
+   "label": "Attendees",
+   "options": "Site Visit Attendee"
+  },
+  {
+   "fieldname": "execution_tab",
+   "fieldtype": "Tab Break",
+   "label": "Execution & Findings"
+  },
+  {
+   "fieldname": "tracking_section",
+   "fieldtype": "Section Break",
+   "label": "Check-In / Check-Out & GPS"
+  },
+  {
+   "fieldname": "actual_start",
+   "fieldtype": "Datetime",
+   "label": "Actual Start (Check-In)"
+  },
+  {
+   "fieldname": "actual_end",
+   "fieldtype": "Datetime",
+   "label": "Actual End (Check-Out)"
+  },
+  {
+   "fieldname": "duration_minutes",
+   "fieldtype": "Int",
+   "label": "Duration (Minutes)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_gps",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "checkin_location",
+   "fieldtype": "Geolocation",
+   "label": "Check-In Location"
+  },
+  {
+   "fieldname": "checkout_location",
+   "fieldtype": "Geolocation",
+   "label": "Check-Out Location"
+  },
+  {
+   "fieldname": "findings_section",
+   "fieldtype": "Section Break",
+   "label": "Site Conditions & Observations"
+  },
+  {
+   "fieldname": "site_readiness",
+   "fieldtype": "Select",
+   "label": "Site Readiness",
+   "options": "\nReady\nPartially Ready\nNot Ready\nN/A"
+  },
+  {
+   "fieldname": "safety_hazards",
+   "fieldtype": "Small Text",
+   "label": "Safety Hazards / Access Notes"
+  },
+  {
+   "fieldname": "observations",
+   "fieldtype": "Text Editor",
+   "label": "Observations & Findings"
+  },
+  {
+   "fieldname": "checklist_section",
+   "fieldtype": "Section Break",
+   "label": "Inspection Checklist"
+  },
+  {
+   "fieldname": "checklist_items",
+   "fieldtype": "Table",
+   "label": "Checklist Items",
+   "options": "Site Visit Checklist Item"
+  },
+  {
+   "fieldname": "requirements_section",
+   "fieldtype": "Section Break",
+   "label": "Measurements & Material Requirements"
+  },
+  {
+   "fieldname": "requirements",
+   "fieldtype": "Table",
+   "label": "Requirements",
+   "options": "Site Visit Requirement"
+  },
+  {
+   "fieldname": "photos_section",
+   "fieldtype": "Section Break",
+   "label": "Site Photos"
+  },
+  {
+   "fieldname": "site_photos",
+   "fieldtype": "Table",
+   "label": "Site Photos",
+   "options": "Site Visit Photo"
+  },
+  {
+   "fieldname": "signoff_tab",
+   "fieldtype": "Tab Break",
+   "label": "Sign-off & Next Steps"
+  },
+  {
+   "fieldname": "signoff_section",
+   "fieldtype": "Section Break",
+   "label": "Customer / Site Rep Sign-Off"
+  },
+  {
+   "fieldname": "signed_by",
+   "fieldtype": "Data",
+   "label": "Signed By"
+  },
+  {
+   "fieldname": "signee_designation",
+   "fieldtype": "Data",
+   "label": "Designation"
+  },
+  {
+   "fieldname": "signee_phone",
+   "fieldtype": "Data",
+   "label": "Signee Phone"
+  },
+  {
+   "fieldname": "column_break_signoff",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "customer_signature",
+   "fieldtype": "Signature",
+   "label": "Signature"
+  },
+  {
+   "fieldname": "signed_on",
+   "fieldtype": "Datetime",
+   "label": "Signed On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "outcome_section",
+   "fieldtype": "Section Break",
+   "label": "Outcome & Follow-up"
+  },
+  {
+   "fieldname": "visit_outcome",
+   "fieldtype": "Select",
+   "label": "Visit Outcome",
+   "options": "\nProceed to Quotation\nFollow-up Visit Required\nWork / Task Ready\nIssue Identified\nClosed - No Action"
+  },
+  {
+   "fieldname": "follow_up_date",
+   "fieldtype": "Date",
+   "label": "Follow-up Date"
+  },
+  {
+   "fieldname": "column_break_outcome",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "action_items",
+   "fieldtype": "Small Text",
+   "label": "Action Items / Next Steps"
+  },
+  {
+   "depends_on": "eval:doc.status=='Cancelled'",
+   "fieldname": "cancellation_reason",
+   "fieldtype": "Small Text",
+   "label": "Cancellation Reason",
+   "mandatory_depends_on": "eval:doc.status=='Cancelled'"
+  },
+  {
+   "fieldname": "section_break_qnya",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_ffuc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "connections_tab",
+   "fieldtype": "Tab Break",
+   "label": "Connections",
+   "show_dashboard": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
+ "links": [
+  {
+   "link_doctype": "Site Visit",
+   "link_fieldname": "follow_up_from"
+  }
+ ],
+ "modified": "2026-12-10 12:22:21.226740",
+ "modified_by": "amar@truesoft.ae",
+ "module": "NAJ",
+ "name": "Site Visit",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Operations Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "General Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Site Engineer",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [
+  {
+   "color": "Red",
+   "title": "Draft"
+  },
+  {
+   "color": "Blue",
+   "title": "Scheduled"
+  },
+  {
+   "color": "Orange",
+   "title": "In Progress"
+  },
+  {
+   "color": "Green",
+   "title": "Completed"
+  },
+  {
+   "color": "Red",
+   "title": "Cancelled"
+  }
+ ],
+ "title_field": "party_name",
+ "track_changes": 1
+}

@@ -52,7 +52,7 @@ app_license = "mit"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
+doctype_js = {"Opportunity": "public/js/opportunity.js"}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_kanban_js = {"doctype" : "public/js/doctype_kanban.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -288,4 +288,7 @@ fixtures = [
         "dt": "Custom DocPerm",
         "filters": [["role", "in", ["Site Engineer", "Operations Manager", "General Manager", "Accounts User"]]],
     },
+
+    # Construction
+    {"dt": "Site Visit Type"}
 ]
