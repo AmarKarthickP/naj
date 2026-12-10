@@ -77,7 +77,7 @@ frappe.ui.form.on("Site Visit", {
 			}).addClass("btn-primary");
 		}
 
-		if (frm.doc.status !== "Cancelled") {
+		if (frm.doc.status !== "Cancelled" && frm.doc.status == "Completed" && frm.doc.visit_outcome == "Proceed to Quotation") {
 			frm.add_custom_button(__("Bill of Quantity"), () => {
 				frappe.model.open_mapped_doc({
 					method: "naj.naj.doctype.bill_of_quantity.bill_of_quantity.make_boq_from_site_visit",
@@ -86,7 +86,7 @@ frappe.ui.form.on("Site Visit", {
 			}, __("Create"));
 		}
 
-		if (frm.doc.status === "Completed") {
+		if (frm.doc.status === "Completed" && frm.doc.visit_outcome == "Follow-up Required") {
 			frm.add_custom_button(__("Follow-up Site Visit"), () => {
 				frappe.model.open_mapped_doc({
 					method: "naj.naj.doctype.site_visit.site_visit.make_follow_up_visit",
