@@ -1,0 +1,169 @@
+{
+ "actions": [],
+ "creation": "2026-12-10 14:45:00",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_nkpl",
+  "scope_of_work",
+  "sow_row_name",
+  "column_break_xpiv",
+  "category",
+  "scope_estimation",
+  "section_break_stjq",
+  "item_code",
+  "item_name",
+  "uom",
+  "column_break_fmef",
+  "item_group",
+  "description",
+  "section_break_ldbu",
+  "qty",
+  "unit_cost",
+  "margin_percent",
+  "column_break_xlac",
+  "selling_rate",
+  "actual_amount",
+  "amount"
+ ],
+ "fields": [
+  {
+   "fieldname": "scope_of_work",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Scope of Work",
+   "options": "Item"
+  },
+  {
+   "fieldname": "sow_row_name",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "SOW Row Name"
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Category"
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Item Code",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "item_code.item_name",
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Item Name"
+  },
+  {
+   "fetch_from": "item_code.item_group",
+   "fieldname": "item_group",
+   "fieldtype": "Link",
+   "label": "Item Group",
+   "options": "Item Group"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fetch_from": "item_code.stock_uom",
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "UOM",
+   "options": "UOM"
+  },
+  {
+   "default": "1",
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Qty"
+  },
+  {
+   "default": "0",
+   "fieldname": "unit_cost",
+   "fieldtype": "Currency",
+   "label": "Unit Cost"
+  },
+  {
+   "default": "0",
+   "fieldname": "margin_percent",
+   "fieldtype": "Percent",
+   "label": "Margin %"
+  },
+  {
+   "default": "0",
+   "fieldname": "selling_rate",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Selling Rate"
+  },
+  {
+   "default": "0",
+   "fieldname": "actual_amount",
+   "fieldtype": "Currency",
+   "label": "Actual Amount"
+  },
+  {
+   "default": "0",
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount"
+  },
+  {
+   "fieldname": "scope_estimation",
+   "fieldtype": "Link",
+   "label": "Scope Estimation",
+   "options": "Scope Estimation"
+  },
+  {
+   "fieldname": "column_break_fmef",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_nkpl",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_xpiv",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_stjq",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "section_break_ldbu",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_xlac",
+   "fieldtype": "Column Break"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-10 17:44:04.202515",
+ "modified_by": "Administrator",
+ "module": "NAJ",
+ "name": "Bill of Quantity Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

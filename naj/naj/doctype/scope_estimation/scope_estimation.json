@@ -1,0 +1,355 @@
+{
+ "actions": [],
+ "autoname": "SE-.YYYY.-.#####",
+ "creation": "2026-12-10 14:45:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "details_tab",
+  "boq",
+  "boq_sow_row",
+  "sow_item_code",
+  "sow_item_name",
+  "column_break_details",
+  "qty",
+  "uom",
+  "company",
+  "references_section",
+  "party_type",
+  "party",
+  "party_name",
+  "column_break_refs",
+  "opportunity",
+  "site_visit",
+  "description_section",
+  "description",
+  "categories_json",
+  "items_tab",
+  "items",
+  "estimation_tab",
+  "overheads_section",
+  "overhead_percent",
+  "overhead_amount",
+  "contingency_percent",
+  "contingency_amount",
+  "column_break_overheads",
+  "engineering_overhead_percent",
+  "engineering_overhead_amount",
+  "cost_profit_section",
+  "actual_cost",
+  "items_total_amount",
+  "gross_profit_percent",
+  "gross_profit_amount",
+  "column_break_profit",
+  "net_profit_percent",
+  "net_profit_amount",
+  "selling_rate",
+  "amount"
+ ],
+ "fields": [
+  {
+   "fieldname": "details_tab",
+   "fieldtype": "Tab Break",
+   "label": "Details"
+  },
+  {
+   "fieldname": "boq",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Bill of Quantity",
+   "options": "Bill of Quantity",
+   "read_only": 1
+  },
+  {
+   "fieldname": "boq_sow_row",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "BOQ SOW Row",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sow_item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Scope of Work Item",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "sow_item_code.item_name",
+   "fieldname": "sow_item_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Item Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_details",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "label": "Qty",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "sow_item_code.stock_uom",
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "references_section",
+   "fieldtype": "Section Break",
+   "label": "References"
+  },
+  {
+   "fieldname": "party_type",
+   "fieldtype": "Link",
+   "label": "Party Type",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "party",
+   "fieldtype": "Dynamic Link",
+   "label": "Party",
+   "options": "party_type"
+  },
+  {
+   "fieldname": "party_name",
+   "fieldtype": "Data",
+   "label": "Party Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_refs",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "opportunity",
+   "fieldtype": "Link",
+   "label": "Opportunity",
+   "options": "Opportunity"
+  },
+  {
+   "fieldname": "site_visit",
+   "fieldtype": "Link",
+   "label": "Site Visit",
+   "options": "Site Visit"
+  },
+  {
+   "fieldname": "description_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "categories_json",
+   "fieldtype": "Long Text",
+   "hidden": 1,
+   "label": "Categories Metadata"
+  },
+  {
+   "fieldname": "items_tab",
+   "fieldtype": "Tab Break",
+   "label": "Items"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Items",
+   "options": "Scope Estimation Item"
+  },
+  {
+   "fieldname": "estimation_tab",
+   "fieldtype": "Tab Break",
+   "label": "Estimation"
+  },
+  {
+   "fieldname": "overheads_section",
+   "fieldtype": "Section Break",
+   "label": "Overheads"
+  },
+  {
+   "default": "0",
+   "fieldname": "overhead_percent",
+   "fieldtype": "Percent",
+   "label": "Overhead %"
+  },
+  {
+   "default": "0",
+   "fieldname": "overhead_amount",
+   "fieldtype": "Currency",
+   "label": "Overhead Amount"
+  },
+  {
+   "default": "0",
+   "fieldname": "contingency_percent",
+   "fieldtype": "Percent",
+   "label": "Contingency %"
+  },
+  {
+   "default": "0",
+   "fieldname": "contingency_amount",
+   "fieldtype": "Currency",
+   "label": "Contingency Amount"
+  },
+  {
+   "fieldname": "column_break_overheads",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "engineering_overhead_percent",
+   "fieldtype": "Percent",
+   "label": "Engineering Overhead %"
+  },
+  {
+   "default": "0",
+   "fieldname": "engineering_overhead_amount",
+   "fieldtype": "Currency",
+   "label": "Engineering Overhead Amount"
+  },
+  {
+   "fieldname": "cost_profit_section",
+   "fieldtype": "Section Break",
+   "label": "Cost & Profitability"
+  },
+  {
+   "default": "0",
+   "fieldname": "actual_cost",
+   "fieldtype": "Currency",
+   "label": "Actual Cost of SOW",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "items_total_amount",
+   "fieldtype": "Currency",
+   "label": "Items Total Amount",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "gross_profit_percent",
+   "fieldtype": "Percent",
+   "label": "Gross Profit %",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "gross_profit_amount",
+   "fieldtype": "Currency",
+   "label": "Gross Profit Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_profit",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "net_profit_percent",
+   "fieldtype": "Percent",
+   "label": "Net Profit %",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "net_profit_amount",
+   "fieldtype": "Currency",
+   "label": "Net Profit Amount",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "selling_rate",
+   "fieldtype": "Currency",
+   "label": "Selling Rate",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-10 14:45:00",
+ "modified_by": "Administrator",
+ "module": "NAJ",
+ "name": "Scope Estimation",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Operations Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "General Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Site Engineer",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "sow_item_name",
+ "track_changes": 1
+}
