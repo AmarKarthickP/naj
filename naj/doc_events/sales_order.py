@@ -27,18 +27,31 @@ from naj.utils import (
 
 
 def on_submit(doc, method=None):
-	"""Create and link a Project when a Sales Order is submitted, if not already linked."""
-	if doc.project or frappe.db.exists("Project", {"sales_order": doc.name}):
-		return
-
-	project = make_project(doc.name)
-	project.insert(ignore_permissions=True)
-	doc.project = project.name
-
-	frappe.msgprint(
-		_("Project {0} created").format(frappe.utils.get_link_to_form("Project", project.name)),
-		alert=True,
+	"""Create and link a Project and Initial Baseline Project Budget when a Sales Order is submitted."""
+	from naj.naj.doctype.project_budget.project_budget import (
+		create_initial_project_budget_from_sales_order,
 	)
+
+	if not doc.project and not frappe.db.exists("Project", {"sales_order": doc.name}):
+		project = make_project(doc.name)
+		project.insert(ignore_permissions=True)
+		doc.db_set("project", project.name, update_modified=False)
+
+		frappe.msgprint(
+			_("Project {0} created").format(frappe.utils.get_link_to_form("Project", project.name)),
+			alert=True,
+		)
+	elif not doc.project:
+		existing_project = frappe.db.get_value("Project", {"sales_order": doc.name}, "name")
+		if existing_project:
+			doc.db_set("project", existing_project, update_modified=False)
+
+	pb = create_initial_project_budget_from_sales_order(doc)
+	if pb:
+		frappe.msgprint(
+			_("Project Budget {0} created").format(frappe.utils.get_link_to_form("Project Budget", pb.name)),
+			alert=True,
+		)
 
 
 def _get_requested_scope_item_qty(sales_order: str, scope_item_field: str | None) -> dict[str, float]:
