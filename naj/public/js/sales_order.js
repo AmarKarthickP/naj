@@ -145,4 +145,24 @@ frappe.ui.form.on("Sales Order", {
 			});
 		};
 	},
+
+	refresh(frm) {
+		if (
+			frm.doc.docstatus === 1 &&
+			frm.doc.status !== "Closed" &&
+			frm.doc.status !== "On Hold" &&
+			frappe.model.can_create("Stock Entry")
+		) {
+			frm.add_custom_button(
+				__("Material Issue"),
+				() => {
+					frappe.model.open_mapped_doc({
+						method: "naj.doc_events.sales_order.make_material_issue",
+						frm,
+					});
+				},
+				__("Create")
+			);
+		}
+	},
 });

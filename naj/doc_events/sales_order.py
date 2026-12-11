@@ -7,11 +7,9 @@ from erpnext.selling.doctype.sales_order.sales_order import (
 	_get_bin_details,
 	get_requested_item_qty,
 	is_product_bundle,
-	make_delivery_note as _erpnext_make_delivery_note,
 	make_project,
 	set_delivery_date,
 )
-from erpnext.setup.doctype.item_group.item_group import get_item_group_defaults
 from erpnext.setup.utils import get_exchange_rate
 from erpnext.stock.doctype.item.item import get_item_defaults
 from erpnext.stock.get_item_details import ItemDetailsCtx, get_price_list_rate
@@ -20,7 +18,6 @@ from frappe.model.mapper import get_mapped_doc
 from frappe.utils import flt, getdate, nowdate
 
 from naj.utils import (
-	get_dn_scope_item_fieldname,
 	get_mr_scope_item_fieldname,
 	get_scope_conversion_factor,
 )
@@ -527,110 +524,74 @@ def make_purchase_order(source_name, selected_items=None, target_doc=None):
 	return purchase_orders
 
 
-def _get_delivered_scope_item_qty(scope_items, dn_scope_field: str | None) -> dict[str, float]:
-	"""Return total delivered stock_qty (net of returns) keyed by Sales Order scope item row name."""
-	if not scope_items or not dn_scope_field:
-		return {}
+def build_material_issue_from_sales_order(sales_order_name: str, project_name: str | None = None):
+	"""Build an unsaved Material Issue Stock Entry from a Sales Order's custom_scope_items only."""
+	so = frappe.get_doc("Sales Order", sales_order_name)
+	if so.docstatus != 1:
+		frappe.throw(_("Sales Order {0} must be submitted before issuing materials.").format(so.name))
 
-	row_names = [row.name for row in scope_items]
-	rows = frappe.db.sql(
-		f"""
-		SELECT `{dn_scope_field}` AS scope_item, SUM(stock_qty) AS stock_qty
-		FROM `tabDelivery Note Item`
-		WHERE docstatus = 1
-			AND `{dn_scope_field}` IN %s
-		GROUP BY `{dn_scope_field}`
-		""",
-		(tuple(row_names),),
-		as_dict=True,
-	)
-	return {r.scope_item: flt(r.stock_qty) for r in rows}
-
-
-@frappe.whitelist()
-def make_delivery_note(source_name, target_doc=None, kwargs=None):
-	"""Map Sales Order to Delivery Note, keeping Scope of Work items and adding custom_scope_items."""
-	if isinstance(kwargs, str):
-		kwargs = json.loads(kwargs)
-	kwargs_dict = frappe._dict(kwargs or {})
-
-	dn_doc = _erpnext_make_delivery_note(source_name, target_doc=target_doc, kwargs=kwargs)
-	if not dn_doc or kwargs_dict.get("skip_item_mapping"):
-		return dn_doc
-
-	so = frappe.get_doc("Sales Order", source_name)
 	scope_items = so.get("custom_scope_items") or []
 	if not scope_items:
-		return dn_doc
+		frappe.throw(_("No scope items found on Sales Order {0}.").format(so.name))
 
-	dn_scope_field = get_dn_scope_item_fieldname()
-	delivered_stock_qty = _get_delivered_scope_item_qty(scope_items, dn_scope_field)
+	project = project_name or so.project or frappe.db.get_value("Project", {"sales_order": so.name}, "name")
+	project_cost_center = frappe.db.get_value("Project", project, "cost_center") if project else None
+	company_cost_center = frappe.get_cached_value("Company", so.company, "cost_center")
 
-	already_mapped_qty: dict[str, float] = {}
-	if dn_scope_field:
-		for existing in dn_doc.get("items") or []:
-			ref = existing.get(dn_scope_field)
-			if ref:
-				already_mapped_qty[ref] = already_mapped_qty.get(ref, 0.0) + flt(existing.qty)
+	se = frappe.new_doc("Stock Entry")
+	se.stock_entry_type = "Material Issue"
+	se.purpose = "Material Issue"
+	se.company = so.company
+	se.project = project
+	if so.set_warehouse:
+		se.from_warehouse = so.set_warehouse
 
-	project_cost_center = (
-		frappe.db.get_value("Project", so.project, "cost_center") if so.project else None
-	)
-
-	added = False
 	for scope_item in scope_items:
-		conversion_factor = get_scope_conversion_factor(scope_item)
-		remaining_qty = flt(
-			flt(scope_item.qty)
-			- flt(delivered_stock_qty.get(scope_item.name, 0.0)) / conversion_factor
-			- flt(already_mapped_qty.get(scope_item.name, 0.0)),
-			scope_item.precision("qty"),
-		)
-		if remaining_qty <= 0:
+		qty = flt(scope_item.qty)
+		if qty <= 0:
 			continue
 
-		stock_uom = frappe.get_cached_value("Item", scope_item.item_code, "stock_uom")
+		is_stock_item, stock_uom = frappe.get_cached_value(
+			"Item", scope_item.item_code, ["is_stock_item", "stock_uom"]
+		) or (0, None)
+		if not is_stock_item:
+			continue
+
 		uom = scope_item.uom or stock_uom
+		conversion_factor = get_scope_conversion_factor(scope_item)
 		item_defaults = get_item_defaults(scope_item.item_code, so.company)
-		item_group_defaults = get_item_group_defaults(scope_item.item_code, so.company)
 		warehouse = so.set_warehouse or item_defaults.get("default_warehouse")
 		cost_center = (
 			project_cost_center
 			or item_defaults.get("selling_cost_center")
-			or item_group_defaults.get("selling_cost_center")
-			or dn_doc.get("cost_center")
+			or company_cost_center
 		)
 
-		rate = flt(scope_item.get("selling_rate"))
-		conversion_rate = flt(so.conversion_rate) or 1.0
-		row_dict = {
-			"item_code": scope_item.item_code,
-			"item_name": scope_item.item_name,
-			"description": scope_item.description or scope_item.item_name,
-			"qty": remaining_qty,
-			"uom": uom,
-			"stock_uom": stock_uom,
-			"conversion_factor": conversion_factor,
-			"stock_qty": flt(remaining_qty) * conversion_factor,
-			"warehouse": warehouse,
-			"cost_center": cost_center,
-			"project": so.project,
-			"against_sales_order": so.name,
-			"rate": rate,
-			"price_list_rate": rate,
-			"base_rate": rate * conversion_rate,
-			"amount": flt(remaining_qty) * rate,
-			"base_amount": flt(remaining_qty) * rate * conversion_rate,
-		}
-		if dn_scope_field:
-			row_dict[dn_scope_field] = scope_item.name
+		se.append(
+			"items",
+			{
+				"item_code": scope_item.item_code,
+				"item_name": scope_item.item_name,
+				"description": scope_item.description or scope_item.item_name,
+				"s_warehouse": warehouse,
+				"qty": qty,
+				"uom": uom,
+				"stock_uom": stock_uom,
+				"conversion_factor": conversion_factor,
+				"transfer_qty": flt(qty) * conversion_factor,
+				"cost_center": cost_center,
+				"project": project,
+			},
+		)
 
-		dn_doc.append("items", row_dict)
-		added = True
+	if not se.items:
+		frappe.throw(_("No stock scope items found on Sales Order {0}.").format(so.name))
 
-	if added:
-		for idx, item in enumerate(dn_doc.items, start=1):
-			item.idx = idx
-		dn_doc.run_method("calculate_taxes_and_totals")
+	se.run_method("set_missing_values")
+	return se
 
-	return dn_doc
+
+@frappe.whitelist()
+def make_material_issue(source_name: str, target_doc=None):
+	"""Create a Material Issue Stock Entry from Sales Order scope items only."""
+	return build_material_issue_from_sales_order(source_name)

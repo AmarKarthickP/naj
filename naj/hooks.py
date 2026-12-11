@@ -54,6 +54,7 @@ app_license = "mit"
 # include js in doctype views
 doctype_js = {
 	"Opportunity": "public/js/opportunity.js",
+	"Project": "public/js/project.js",
 	"Sales Order": "public/js/sales_order.js",
 }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
@@ -179,10 +180,6 @@ doc_events = {
 	"Purchase Order": {
 		"before_validate": "naj.doc_events.purchase_order.before_validate",
 	},
-	"Delivery Note": {
-		"on_submit": "naj.doc_events.delivery_note.update_scope_item_delivered_qty",
-		"on_cancel": "naj.doc_events.delivery_note.update_scope_item_delivered_qty",
-	},
 }
 
 # Scheduled Tasks
@@ -215,9 +212,9 @@ doc_events = {
 # ------------------------------
 #
 # Specify custom mixins to extend the standard doctype controller.
-extend_doctype_class = {
-	"Delivery Note": "naj.doc_events.delivery_note.CustomDeliveryNoteMixin",
-}
+# extend_doctype_class = {
+# 	"Delivery Note": "naj.doc_events.delivery_note.CustomDeliveryNoteMixin",
+# }
 
 # Overriding Methods
 # ------------------------------
@@ -225,7 +222,6 @@ extend_doctype_class = {
 override_whitelisted_methods = {
 	"erpnext.selling.doctype.sales_order.sales_order.make_material_request": "naj.doc_events.sales_order.make_material_request",
 	"erpnext.selling.doctype.sales_order.sales_order.make_purchase_order": "naj.doc_events.sales_order.make_purchase_order",
-	"erpnext.selling.doctype.sales_order.sales_order.make_delivery_note": "naj.doc_events.sales_order.make_delivery_note",
 	"erpnext.stock.doctype.material_request.material_request.make_request_for_quotation": "naj.doc_events.material_request.make_request_for_quotation",
 	"erpnext.stock.doctype.material_request.material_request.make_supplier_quotation": "naj.doc_events.material_request.make_supplier_quotation",
 	"erpnext.stock.doctype.material_request.material_request.make_purchase_order": "naj.doc_events.material_request.make_purchase_order",
